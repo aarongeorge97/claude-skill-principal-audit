@@ -11,9 +11,9 @@ A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that r
 
 It ends with an A–F health grade, top 3 risks, top 3 opportunities, and one line of business impact. The audit is read-only; fixes wait for your approval of the plan.
 
-## See it work: a real audit
+## What it found on one of my own repos
 
-[`examples/audit-fleet-ops-platform.md`](examples/audit-fleet-ops-platform.md) is the skill's output on one of my own repositories, pinned to a commit so every citation is a permalink you can click. It graded the repo **D** and found that the "multi-tenant" API had no tenant isolation: 40 of 41 data handlers lacked any role check, and the row-level-security policies I had advertised were never actually applied. That finding corrected the README of the repo it audited. The report also lists what is done well, and states what was not checked (no dynamic testing, no dependency scan), because an audit that hides its limits is not much use.
+I ran it on a multi-tenant API I had written. It graded the repo **D**: 40 of 41 data handlers lacked any role check, and the row-level-security policies I had advertised were never applied. The README of that repo was wrong, and I corrected it. The repo is private now, so the full report is not here.
 
 ## Install
 
